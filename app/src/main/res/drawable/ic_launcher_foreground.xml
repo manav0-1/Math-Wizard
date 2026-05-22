@@ -1,0 +1,95 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 1. FLAT SHADOW LAYER -->
+    <group android:translateX="3" android:translateY="3">
+        <!-- Shadow of Cone -->
+        <path
+            android:fillColor="#221A1A1A"
+            android:pathData="M 34,66 C 36,44 48,30 66,24 C 60,36 56,50 74,66 Z" />
+        <!-- Shadow of Brim -->
+        <path
+            android:fillColor="#221A1A1A"
+            android:pathData="M 24,66 h 60 a 5,5 0 0 1 5,5 a 5,5 0 0 1 -5,5 h -60 a 5,5 0 0 1 -5,-5 a 5,5 0 0 1 5,-5 Z" />
+        <!-- Shadow of Wand -->
+        <path
+            android:strokeColor="#221A1A1A"
+            android:strokeWidth="4"
+            android:strokeLineCap="round"
+            android:pathData="M 82,71 L 69,49" />
+    </group>
+
+    <!-- 2. BASE GRAPHICS LAYER -->
+    
+    <!-- Magic Wand Body -->
+    <path
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M 82,71 L 69,49" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:pathData="M 81,70 L 74,58" />
+
+    <!-- Wizard Hat Cone -->
+    <path
+        android:fillColor="#FFFFCC00"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:pathData="M 34,66 C 36,44 48,30 66,24 C 60,36 56,50 74,66 Z" />
+
+    <!-- Hat Brim -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:pathData="M 24,66 h 60 a 5,5 0 0 1 5,5 a 5,5 0 0 1 -5,5 h -60 a 5,5 0 0 1 -5,-5 a 5,5 0 0 1 5,-5 Z" />
+
+    <!-- Star decoration on Hat -->
+    <path
+        android:fillColor="#E63B2E"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round"
+        android:pathData="M 46,38 L 47.5,42.5 L 52,44 L 47.5,45.5 L 46,50 L 44.5,45.5 L 40,44 L 44.5,42.5 Z" />
+
+    <!-- Spark decoration near wand tip (Star) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="1.2"
+        android:strokeLineJoin="round"
+        android:pathData="M 66,41 L 67,43 L 69,44 L 67,45 L 66,47 L 65,45 L 63,44 L 65,43 Z" />
+
+    <!-- Spark multiplication '×' symbol on left -->
+    <path
+        android:fillColor="#0055FF"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round"
+        android:pathData="M 21,35 L 23,33 L 26,36 L 29,33 L 31,35 L 28,38 L 31,41 L 29,43 L 26,40 L 23,43 L 21,41 L 24,38 Z" />
+
+    <!-- Equals '=' symbol spark on right -->
+    <group>
+        <path
+            android:fillColor="#0055FF"
+            android:strokeColor="#1A1A1A"
+            android:strokeWidth="1.5"
+            android:strokeLineJoin="round"
+            android:pathData="M 76,34 H 88 V 36.5 H 76 Z" />
+        <path
+            android:fillColor="#0055FF"
+            android:strokeColor="#1A1A1A"
+            android:strokeWidth="1.5"
+            android:strokeLineJoin="round"
+            android:pathData="M 76,40 H 88 V 42.5 H 76 Z" />
+    </group>
+
+</vector>

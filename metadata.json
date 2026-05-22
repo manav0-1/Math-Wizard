@@ -1,0 +1,6 @@
+{
+  "name": "Math Wizard",
+  "description": "A highly advanced scientific and symbolic graphing calculator with local evaluations, 2D function plotting, and step-by-step calculus solvers powered by Gemini CAS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
