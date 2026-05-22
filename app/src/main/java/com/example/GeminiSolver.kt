@@ -74,7 +74,7 @@ object GeminiSolver {
             $operationExplanation
         """.trimIndent()
 
-        val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=$apiKey"
+        val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=$apiKey"
 
         try {
             // Build direct JSON body inside standard Android org.json to avoid Kotlin Serialization dependencies mismatch
@@ -142,7 +142,7 @@ object GeminiSolver {
                     Pair("Solved", fullText.trim())
                 }
             }
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             Log.e(TAG, "Network or JSON error", e)
             Pair("Error", "Failed to connect to Aether CAS server.\nReason: ${e.localizedMessage}")
         }

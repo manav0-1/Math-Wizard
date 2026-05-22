@@ -66,6 +66,25 @@ class CalculatorViewModel(application: Application) : AndroidViewModel(applicati
             initialValue = emptyList()
         )
 
+    val savedFormulas: StateFlow<List<SavedFormula>> = historyDao.getSavedFormulas()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
+
+    fun saveFormulaToLibrary(name: String, formula: String) {
+        viewModelScope.launch {
+            historyDao.insertSavedFormula(SavedFormula(name = name, formula = formula))
+        }
+    }
+
+    fun deleteSavedFormula(id: Long) {
+        viewModelScope.launch {
+            historyDao.deleteSavedFormulaById(id)
+        }
+    }
+
     // --- STANDARD CALCULATOR ACTIONS ---
     fun onCalculatorKeyPress(key: String) {
         calcErrorMsg = null
@@ -114,7 +133,7 @@ class CalculatorViewModel(application: Application) : AndroidViewModel(applicati
                 // Automatically persist calculation to SQL History
                 saveToHistory(calcInputStr, calcResultStr, "standard")
             }
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             calcResultStr = "Error"
             calcErrorMsg = e.localizedMessage ?: "Syntax error"
         }
@@ -128,7 +147,7 @@ class CalculatorViewModel(application: Application) : AndroidViewModel(applicati
         if (expr.isEmpty() || variable.isEmpty()) return
 
         try {
-            val evaluator = mathParser.parse(expr)
+            val evaluator = mathParser.parse(expr, variable)
             
             when (calcLabOperation) {
                 "derivative" -> {
@@ -170,12 +189,43 @@ class CalculatorViewModel(application: Application) : AndroidViewModel(applicati
                     }
                 }
             }
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             // Suppress local parser syntax errors from logging, as Gemini API handles it
         }
     }
 
-    // --- GEMINI SYMBOLIC SOLVER ACTION ---
+    // --- ALGEBRA LAB STATE ---
+    var algebraLabExpression by mutableStateOf("")
+    var algebraLabSolvingState: SolvingState by mutableStateOf(SolvingState.Idle)
+
+    fun solveAlgebraSymbolically() {
+        if (algebraLabExpression.isBlank()) {
+            algebraLabSolvingState = SolvingState.Error("Please enter a mathematical expression.")
+            return
+        }
+
+        algebraLabSolvingState = SolvingState.Solving
+        viewModelScope.launch {
+            val result = GeminiSolver.solveMath(
+                operation = "generic",
+                expression = "Solve the following linear algebra problem: ${algebraLabExpression}. Provide operations on vectors/matrices, determinants, eigenvalues, etc.",
+                variable = "x"
+            )
+
+            if (result.first == "Error" || result.first == "API Key Error") {
+                algebraLabSolvingState = SolvingState.Error(result.second)
+            } else {
+                algebraLabSolvingState = SolvingState.Solved(result.first, result.second)
+                
+                saveToHistory(
+                    expression = "Matrix Math",
+                    resultValue = "${result.first}\n\n${result.second}",
+                    type = "algebra"
+                )
+            }
+        }
+    }
+
     fun solveCalculusSymbolically() {
         if (calcLabExpression.isBlank()) {
             calcLabSolvingState = SolvingState.Error("Please enter a mathematical expression.")

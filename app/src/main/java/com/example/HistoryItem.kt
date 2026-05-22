@@ -11,3 +11,11 @@ data class HistoryItem(
     val type: String, // "standard", "calculus", "graph"
     val timestamp: Long = System.currentTimeMillis()
 )
+
+@Entity(tableName = "saved_formulas")
+data class SavedFormula(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0L,
+    val name: String,
+    val formula: String,
+    val timestamp: Long = System.currentTimeMillis()
+)

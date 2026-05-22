@@ -19,4 +19,13 @@ interface HistoryDao {
 
     @Query("DELETE FROM history_table WHERE id = :id")
     suspend fun deleteHistoryById(id: Long)
+
+    @Query("SELECT * FROM saved_formulas ORDER BY timestamp DESC")
+    fun getSavedFormulas(): Flow<List<SavedFormula>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSavedFormula(formula: SavedFormula)
+
+    @Query("DELETE FROM saved_formulas WHERE id = :id")
+    suspend fun deleteSavedFormulaById(id: Long)
 }

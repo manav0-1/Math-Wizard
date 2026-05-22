@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -19,6 +20,8 @@ import androidx.compose.ui.unit.sp
 import com.example.ui.theme.BrutalBorder
 import com.example.ui.theme.BrutalWhite
 import com.example.ui.theme.BrutalYellow
+
+private val brutalShape = RoundedCornerShape(8.dp)
 
 @Composable
 fun BrutalCard(
@@ -38,14 +41,16 @@ fun BrutalCard(
             modifier = Modifier
                 .matchParentSize()
                 .offset(x = shadowOffset, y = shadowOffset)
-                .background(shadowColor)
+                .background(shadowColor, shape = brutalShape)
+                .clip(brutalShape)
         )
         // Content layer
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(backgroundColor)
-                .border(width = borderWidth, color = shadowColor, shape = RoundedCornerShape(0.dp))
+                .background(backgroundColor, shape = brutalShape)
+                .border(width = borderWidth, color = shadowColor, shape = brutalShape)
+                .clip(brutalShape)
                 .padding(16.dp),
             content = content
         )
@@ -71,15 +76,17 @@ fun BrutalButton(
             modifier = Modifier
                 .matchParentSize()
                 .offset(x = shadowOffset, y = shadowOffset)
-                .background(shadowColor)
+                .background(shadowColor, shape = brutalShape)
+                .clip(brutalShape)
         )
         // Clickable top layer
         Box(
             modifier = Modifier
                 .fillMaxWidth()
+                .background(backgroundColor, shape = brutalShape)
+                .border(width = borderWidth, color = shadowColor, shape = brutalShape)
+                .clip(brutalShape)
                 .clickable { onClick() }
-                .background(backgroundColor)
-                .border(width = borderWidth, color = shadowColor, shape = RoundedCornerShape(0.dp))
                 .padding(vertical = 12.dp, horizontal = 16.dp),
             contentAlignment = Alignment.Center,
             content = content
@@ -108,15 +115,17 @@ fun BrutalKeyButton(
             modifier = Modifier
                 .matchParentSize()
                 .offset(x = shadowOffset, y = shadowOffset)
-                .background(BrutalBorder)
+                .background(BrutalBorder, shape = brutalShape)
+                .clip(brutalShape)
         )
         // Button layer
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .clickable { onClick() }
-                .background(backgroundColor)
-                .border(width = borderWidth, color = BrutalBorder, shape = RoundedCornerShape(0.dp)),
+                .background(backgroundColor, shape = brutalShape)
+                .border(width = borderWidth, color = BrutalBorder, shape = brutalShape)
+                .clip(brutalShape)
+                .clickable { onClick() },
             contentAlignment = Alignment.Center
         ) {
             Text(
@@ -141,8 +150,9 @@ fun BrutalLabel(
 ) {
     Box(
         modifier = modifier
-            .background(backgroundColor)
-            .border(width = 1.dp, color = BrutalBorder, shape = RoundedCornerShape(0.dp))
+            .background(backgroundColor, shape = brutalShape)
+            .border(width = 1.dp, color = BrutalBorder, shape = brutalShape)
+            .clip(brutalShape)
             .padding(horizontal = 8.dp, vertical = 4.dp),
         contentAlignment = Alignment.Center
     ) {
